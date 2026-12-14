@@ -1,6 +1,6 @@
 # auto-instagram-reels-player — Implementation Roadmap
 
-**Canonical roadmap** · Baseline date: 2026-12-14 · State: **NOT ASSESSED**
+**Canonical roadmap** · Baseline date: 2026-12-14 · State: **IN PROGRESS — updater supply-chain finding identified**
 
 Repository: `binesheb/auto-instagram-reels-player`. Confirm project purpose, users, supported platforms, data sensitivity, integrations, constraints and lifecycle from committed evidence; do not invent scope or mark untested work complete.
 
@@ -81,3 +81,14 @@ Safe documentation-only changes are allowed. Production, credentials, personal d
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap baseline created; project-specific state remains NOT ASSESSED pending evidence-based review |
+
+
+## Evidence-based security finding — 2026-12-14
+
+| ID | Severity | Finding | Evidence | Status | Tracking |
+|---|---|---|---|---|---|
+| REELS-SEC-001 | P2 | Automatic updater trusts checksums from the same mutable source as downloaded scripts | `updater.py` fetches version, checksum manifest and tracked files independently from mutable `main`. It rejects missing hashes and verifies SHA-256, but publisher authenticity is not independently established. | OPEN — no fix claimed | https://github.com/binesheb/auto-instagram-reels-player/issues/6 |
+
+### Release gate
+
+Keep the current fail-closed checksum and version checks. Before treating automatic updates as supply-chain authenticated, bind all downloads to one immutable release/commit and verify a signed manifest or trusted artifact attestation.
