@@ -9,9 +9,8 @@ command -v pkg >/dev/null 2>&1 || {
 }
 
 pkg update -y
-pkg install -y python git
+pkg install -y python python-pip git
 
-python -m pip install --upgrade pip
 python -m pip install -r "$ROOT/requirements.txt"
 
 python -m py_compile \

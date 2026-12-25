@@ -92,3 +92,8 @@ Safe documentation-only changes are allowed. Production, credentials, personal d
 ### Release gate
 
 Keep the current fail-closed checksum and version checks. Before treating automatic updates as supply-chain authenticated, bind all downloads to one immutable release/commit and verify a signed manifest or trusted artifact attestation.
+
+
+### Lifecycle script review — 2026-12-25
+
+REELS-UPD-002 (medium, FIXED—UNVERIFIED): checksum regeneration now retains mandatory version binding and stages manifest before replace; removed Termux-prohibited pip self-upgrade from bootstrap. Acceptance: valid version creates complete bound manifest, missing source leaves existing manifest intact, Termux dependency install and compile. Current published manifest deliberately untouched; release owner must regenerate and publish a consistent version when authorized. REELS-SEC-001 publisher authenticity remains OPEN; do not claim authenticated automatic updates. Reviewer: ChatGPT, 2026-12-25.
