@@ -64,6 +64,8 @@ def get_remote_checksums():
         if len(parts) != 2:
             continue
         checksum, fname = parts
+        if fname in checksums:
+            return None, None
         checksums[fname] = checksum.lower()
     return manifest_version, checksums
 
