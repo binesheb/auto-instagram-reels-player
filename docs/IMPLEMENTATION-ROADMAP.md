@@ -99,3 +99,10 @@ Keep the current fail-closed checksum and version checks. Before treating automa
 REELS-UPD-002 (medium, FIXED—UNVERIFIED): checksum regeneration now retains mandatory version binding and stages manifest before replace; removed Termux-prohibited pip self-upgrade from bootstrap. Acceptance: valid version creates complete bound manifest, missing source leaves existing manifest intact, Termux dependency install and compile. Current published manifest deliberately untouched; release owner must regenerate and publish a consistent version when authorized. REELS-SEC-001 publisher authenticity remains OPEN; do not claim authenticated automatic updates. Reviewer: ChatGPT, 2026-12-25.
 
 - Exact-commit verification: CI #39 https://github.com/binesheb/auto-instagram-reels-player/actions/runs/51782409390 Python syntax passed; pre-existing manifest failed launcher checksum expected 61538c2..., actual 2b70520.... Source unchanged by script patch. Do not regenerate or publish a mutable-main manifest under the unchanged published version without the release decision (would activate client updates); REELS-SEC-001 signed immutable release authenticity remains OPEN; REELS-UPD-002 FIXED—UNVERIFIED.
+
+
+### 1 Jan 2027 — REELS-UPD-002A: accurate update safety instructions
+
+- README and UPDATE.md now reflect the mandatory version marker, full tracked-file checksum coverage, rejection of incomplete manifests, verification before script replacement and rollback flow observed in `updater.py`. Removed instructions suggesting missing hashes are optional.
+- Documentation-only correction: current version, existing checksum manifest, updater and launcher source, release and pending PRs remain unchanged. Existing launcher checksum mismatch and REELS-SEC-001 publisher authenticity gate remain OPEN; do not publish or regenerate an unchanged version to bypass them.
+- Evidence: exact baseline `cab3a635dd9747cf4715a8dec27d80c2b1e45ae7`; source inspection and documentation cross-check. No download, device execution, update activation or release performed.

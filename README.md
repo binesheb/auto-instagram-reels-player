@@ -11,7 +11,7 @@ The Instagram username is stored locally after the first prompt. The launcher th
 ## Architecture
 
 - `auto_reels_launcher.py` — download loop, playlist generation, VLC launch
-- `updater.py` — version check, backup, integrity verification when checksums are published, rollback
+- `updater.py` — version check, backup, mandatory version-bound checksum verification, rollback
 - `version.txt` — current Semantic Versioning value
 - `checksums.txt` — SHA-256 manifest for updater-managed files
 - `termux-boot/auto_reels.sh` — boot-time launcher
@@ -55,9 +55,9 @@ Enter the target Instagram username when prompted.
 
 ### Automatic update
 
-The launcher checks `version.txt` before entering its main loop. If a newer version is available, the updater backs up the managed files, downloads the published files, verifies SHA-256 hashes **when the manifest contains hashes for those files**, records the new version, and restarts. Failed updates restore the previous tracked files.
+The launcher checks `version.txt` before entering its main loop. For a newer version, the updater requires `checksums.txt` to contain a matching `# version: X.Y.Z` marker and SHA-256 hashes for **every** file in `TRACKED_FILES`. A missing, empty, version-mismatched or incomplete manifest refuses the update. It backs up the managed files and verifies every downloaded script before replacing files and recording the new version. Failed download or replacement restores the previous tracked files.
 
-The current repository now includes `checksums.txt`; release changes should publish real SHA-256 values for every file in `TRACKED_FILES`. An empty or comment-only manifest means no file hashes are enforced, so maintainers should not treat that as a verified release.
+**Release safety:** the current checksum manifest does not match the changed launcher source. Do not publish or regenerate it under the unchanged release version to make CI pass. The separate release decision must reconcile the version and hashes. Checksums from mutable `main` do not authenticate the publisher; immutable signed release metadata remains an open security gate (see [issue #6](https://github.com/binesheb/auto-instagram-reels-player/issues/6)).
 
 ### Manual update
 

@@ -2,9 +2,9 @@
 
 ## Automatic updates
 
-The launcher checks the repository version before starting. When a newer compatible version is published, the updater downloads the tracked application files, verifies SHA-256 checksums when provided, keeps a backup, and restarts the launcher.
+The launcher checks the repository version before starting. If a newer semantic version is available, the updater requires a checksum manifest bound to that exact version and a SHA-256 hash for every tracked file. Missing, incomplete or version-mismatched manifests refuse the update before the files are replaced. All downloaded scripts must match their hashes before replacement; an update failure during download or replacement restores the previous tracked files.
 
-If an automatic update fails, the previous tracked files are restored.
+The existing version and manifest must not be republished to activate unattended updates while checksum consistency and publisher authentication are unresolved. See [the security roadmap](docs/IMPLEMENTATION-ROADMAP.md) and [issue #6](https://github.com/binesheb/auto-instagram-reels-player/issues/6).
 
 ## Manual update
 
